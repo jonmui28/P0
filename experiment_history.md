@@ -15,3 +15,11 @@ The second run improved the best objective from 0.36949 to 0.02324. The third ru
 Across follow-ups, the deterministic proposer centered the next search region on the immediate parent's best point and halved the previous interval widths. It did not preserve the campaign-wide best point as its incumbent. Iteration 3's regression is therefore useful evidence for a future proposer-design change, but these three runs are too few to establish optimizer quality.
 
 The factory repository's [Issue #1](https://github.com/jonmui28/Agentic-Research-Factory-v2/issues/1) is the ongoing GitHub discussion record for the iterative workflow and methodology adjustments.
+
+## Factory 0.3.0 architecture check (separate campaign)
+
+A new initial run used plan `plan-20261129T050038Z-56c0c45d`, seed 7, 250 uniform-random evaluations, and the full `[-5, 5]` domain. The best objective was **0.3694918215** at `(2.5949825500, -2.1003916528)`. The MLflow run ID is `968ca37f4b98463aa28753cf9efc0f68` in P0's own local tracking store. This exactly reproduced the earlier seed-7 baseline, demonstrating the moved objective code produces the same result.
+
+The run manifest, 250 CSV rows, approved plan hash, framework and project revisions, metrics, and all five MLflow artifacts were cross-checked. The framework revision was `6b3c686`; the P0 revision was `a0b2bdf`. The framework checkout was marked dirty because of an unrelated untracked documentation file; P0 was clean.
+
+Follow-up draft `plan-20261129T050619Z-c2004674` links to this run and proposes uniform sampling in `x: [0.094982549986, 5]`, `y: [-4.600391652756, 0.399608347244]` with seed 8. It is awaiting its own approval and has not run.
