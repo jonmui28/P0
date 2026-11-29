@@ -5,3 +5,7 @@ framework_version = "0.5.0"
 [measurement]
 command = ["{python}", "measurement.py", "{request}", "{response}"]
 timeout_seconds = 60
+
+[experiment_tracking]
+repository = "jonmui28/P0"
+mlflow_url = "http://127.0.0.1:5000"

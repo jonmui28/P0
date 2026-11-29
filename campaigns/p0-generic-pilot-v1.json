@@ -37,6 +37,6 @@
     "network_access": false,
     "remote_execution": false,
     "source_changes": false,
-    "github_writes": false
+    "github_writes": true
   }
 }
