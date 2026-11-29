@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "charter_id": "p0-refinement-pilot-v1",
+  "experiment_id": "toy-optimization",
+  "request_path": "requests/toy_request.md",
+  "goal": {
+    "question": "Does a 250-evaluation local refinement after a shared 250-evaluation global search outperform a 250-evaluation global continuation?",
+    "primary_metric": "best_objective",
+    "interpretation_limit": "This is a three-block synthetic workflow pilot, not evidence of general optimizer superiority or a physical mechanism."
+  },
+  "authority": {
+    "execution": "local",
+    "network_access": false,
+    "remote_execution": false,
+    "source_changes": false,
+    "github_writes": false,
+    "methods": [
+      "uniform_random"
+    ],
+    "bounds": {
+      "x": [
+        -5.0,
+        5.0
+      ],
+      "y": [
+        -5.0,
+        5.0
+      ]
+    }
+  },
+  "limits": {
+    "max_runs": 9,
+    "max_total_evaluations": 2250,
+    "max_evaluations_per_run": 250
+  },
+  "design": {
+    "type": "branched_refinement",
+    "trials_per_step": 250,
+    "blocks": [
+      {
+        "initial_seed": 101,
+        "refine_seed": 102,
+        "global_seed": 103
+      },
+      {
+        "initial_seed": 104,
+        "refine_seed": 105,
+        "global_seed": 106
+      },
+      {
+        "initial_seed": 107,
+        "refine_seed": 108,
+        "global_seed": 109
+      }
+    ],
+    "comparison": "Within each block, the refinement and global-continuation arms share the initial 250 evaluations. Compare their best objectives after 500 evaluations per arm."
+  },
+  "stopping": {
+    "complete_after_blocks": 3,
+    "stop_on_invalid_evidence": true,
+    "stop_on_budget_exhaustion": true
+  },
+  "escalation": "Ask the researcher before changing code, method family, domain, budget, execution location, or claiming general superiority.",
+  "framework_version": "0.4.0"
+}
