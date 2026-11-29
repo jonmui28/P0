@@ -8,4 +8,8 @@ timeout_seconds = 60
 
 [experiment_tracking]
 repository = "jonmui28/P0"
-mlflow_url = "http://127.0.0.1:5000"
+mlflow_url = "http://127.0.0.1:5002"
+
+[mlflow]
+tracking_uri = "http://127.0.0.1:5002"
+experiment_name = "P0"
