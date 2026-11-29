@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+plans/
+runs/
+mlflow/
+.env
