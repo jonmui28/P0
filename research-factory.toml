@@ -1,2 +1,7 @@
 [project]
 experiment_id = "toy-optimization"
+framework_version = "0.5.0"
+
+[measurement]
+command = ["{python}", "measurement.py", "{request}", "{response}"]
+timeout_seconds = 60

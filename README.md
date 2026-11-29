@@ -1,21 +1,22 @@
-# P0: quadratic workflow benchmark
+# P0: generic sequential measurement example
 
-This independent research repository owns the P0 problem definition, requests, trusted experiment plugin, results history, and local run records. Open `P0.code-workspace` in the neighboring `Agentic-Research-Workspace` folder to work on P0 beside the shared factory repository.
+This repository is an independent research problem using Agentic Research
+Factory 0.5.0. The active measurement contract is `measurement.py`; it reads
+one JSON request with controllable `x` and `y` and writes one JSON response
+with `objective`. No problem plugin is registered. The factory owns the
+campaign loop, decision policy, approvals, and MLflow logging.
 
-The plugin package in `src/p0_problem/` implements the `toy-optimization` objective and its deterministic follow-up rule. It is versioned here. The factory package provides the generic plan, approval, execution, and MLflow workflow.
-
-Install both editable packages in the `agentic-research-factory` Conda environment. Then run from any directory:
+The new draft charter is `campaigns/p0-generic-pilot-v1.json`.
+It uses the same generic Gaussian process expected improvement policy as any
+other bounded numeric optimization problem. It has a 20 measurement cap.
 
 ```powershell
-research-factory plan --request C:\Users\jonmu\Documents\Agentic-Research-Workspace\P0\requests\toy_request.md
+research-factory campaign validate --charter campaigns/p0-generic-pilot-v1.json --project-dir .
+research-factory campaign status --charter campaigns/p0-generic-pilot-v1.json --project-dir .
 ```
 
-The plan is saved in this repository's ignored `plans/` folder. Review it, then use `research-factory approve --plan <plan-path>` and `research-factory run --plan <plan-path>` when ready. Use `--from-run <mlflow-run-id>` to draft a follow-up. Under this exact-plan path, each iteration requires fresh approval.
-
-`experiment_history.md` records the earlier P0 runs. Earlier plans and runs have been moved here as historical records; the earlier shared MLflow store is archived beside the project repositories in `legacy-mlflow/`. New runs use this project's own `mlflow/` store. Historical schema 1/2 plans must be redrafted with the installed plugin before any new execution.
-
-## Draft pilot campaign charter
-
-`campaigns/p0-refinement-pilot-v1.json` is a factory 0.4.0 charter for three shared-start comparisons of local refinement against a global continuation. It allows at most nine local runs and 2,250 objective evaluations. It is a draft: storing it in Git does not approve or run it.
-
-Review with `research-factory campaign validate --charter campaigns/p0-refinement-pilot-v1.json --project-dir .` and `research-factory campaign status --charter campaigns/p0-refinement-pilot-v1.json --project-dir .`. If you later approve the exact charter, `research-factory campaign run --charter campaigns/p0-refinement-pilot-v1.json --project-dir . --max-steps 1` executes at most one new step. See the factory's `docs/campaign_charters.md` for the approval and safety rules.
+These checks do not approve or run measurements. The schema 1 charter and
+`src/p0_problem/` are preserved for historical reproducibility;
+the active campaign path does not load them. Earlier run records and
+`experiment_history.md` remain intact. See the factory's
+`docs/creating_problem.md` for the contract and approval flow.

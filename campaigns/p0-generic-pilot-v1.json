@@ -1,0 +1,42 @@
+{
+  "schema_version": 2,
+  "charter_id": "p0-generic-pilot-v1",
+  "experiment_id": "toy-optimization",
+  "framework_version": "0.5.0",
+  "goal": {
+    "question": "How quickly does sequential design find the minimum of a smooth quadratic?",
+    "objective": {
+      "name": "objective",
+      "direction": "minimize"
+    }
+  },
+  "inputs": {
+    "x": [
+      -5.0,
+      5.0
+    ],
+    "y": [
+      -5.0,
+      5.0
+    ]
+  },
+  "observations": [
+    "objective"
+  ],
+  "initial_dataset": null,
+  "budget": {
+    "max_total_measurements": 20,
+    "max_new_measurements": 20
+  },
+  "policy": {
+    "type": "gp_expected_improvement",
+    "seed": 101
+  },
+  "authority": {
+    "execution": "local",
+    "network_access": false,
+    "remote_execution": false,
+    "source_changes": false,
+    "github_writes": false
+  }
+}

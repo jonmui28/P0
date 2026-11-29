@@ -4,13 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "research-factory-p0"
-version = "0.1.0"
-description = "P0 quadratic example plugin for Agentic Research Factory"
+version = "0.2.0"
+description = "P0 quadratic historical source package for Agentic Research Factory"
 requires-python = ">=3.11"
-dependencies = ["agentic-research-factory>=0.2.0"]
-
-[project.entry-points."research_factory.problems"]
-p0 = "p0_problem:PLUGIN"
+dependencies = ["agentic-research-factory==0.5.0"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
